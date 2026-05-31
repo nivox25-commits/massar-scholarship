@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسار المغرب | منح دراسية - أزرق وبرتقالي</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #e6f0fa 0%, #d4e4f5 100%);
+            font-family: 'Tajawal', 'Segoe UI', system-ui, sans-serif;
+            color: #1e2a47;
+            padding: 30px 20px;
+            min-height: 100vh;
+        }
+        .hero { text-align: center; margin-bottom: 40px; }
+        .hero h1 {
+            font-size: 2.5rem;
+            color: #0b3b5f;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+        .hero h1 span { color: #f39c12; }
+        .hero p { font-size: 1.1rem; color: #2c3e50; background: white; display: inline-block; padding: 6px 20px; border-radius: 40px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .contest-card { max-width: 650px; margin: 0 auto; background: white; border-radius: 28px; padding: 30px 28px; box-shadow: 0 20px 35px rgba(0,0,0,0.08); border: 1px solid #cfdfed; }
+        .input-group { margin-bottom: 22px; display: flex; flex-direction: column; gap: 6px; }
+        .input-group label { font-weight: 600; color: #0b3b5f; }
+        .input-group input, .input-group select { padding: 14px 18px; border-radius: 16px; border: 1px solid #cbdde9; background: white; font-size: 1rem; font-family: inherit; transition: 0.2s; }
+        .input-group input:focus, .input-group select:focus { outline: none; border-color: #f39c12; box-shadow: 0 0 0 3px rgba(243,156,18,0.2); }
+        .submit-btn { width: 100%; background: #f39c12; padding: 16px; border: none; border-radius: 40px; font-size: 1.2rem; font-weight: bold; color: #1e2a47; cursor: pointer; transition: 0.2s; margin-top: 8px; }
+        .submit-btn:hover { background: #e67e22; transform: scale(1.01); color: white; }
+        .message-area { text-align: center; margin-top: 20px; padding: 12px; border-radius: 28px; background: #eef5ff; color: #0b3b5f; }
+        .warning { font-size: 0.75rem; text-align: center; margin-top: 28px; color: #5a6e8a; border-top: 1px solid #cbdde9; padding-top: 20px; }
+        footer { text-align: center; margin-top: 30px; font-size: 0.8rem; color: #5a6e8a; }
+        .admin-link { cursor: pointer; color: #f39c12; text-decoration: underline; margin-top: 10px; display: inline-block; font-weight: bold; }
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; }
+        .modal-content { background: white; border-radius: 32px; padding: 28px; width: 90%; max-width: 1000px; max-height: 85vh; overflow-y: auto; direction: rtl; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f39c12; padding-bottom: 15px; margin-bottom: 20px; }
+        .close-modal { font-size: 28px; cursor: pointer; color: #718096; }
+        .admin-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .admin-table th, .admin-table td { border: 1px solid #cbdde9; padding: 10px; text-align: center; }
+        .admin-table th { background: #eef5ff; color: #0b3b5f; }
+        .btn-admin { background: #0b3b5f; border: none; padding: 8px 15px; border-radius: 30px; color: white; cursor: pointer; margin: 5px; transition: 0.2s; }
+        .btn-admin:hover { background: #f39c12; color: #1e2a47; }
+        .btn-danger { background: #c0392b; }
+        .btn-danger:hover { background: #e67e22; }
+        .btn-success { background: #27ae60; }
+        .btn-success:hover { background: #f39c12; color: #1e2a47; }
+        .form-group { margin-bottom: 15px; }
+        .form-group input { padding: 10px; border-radius: 20px; border: 1px solid #cbdde9; width: 100%; }
+        @media (max-width: 600px) { .hero h1 { font-size: 1.8rem; } .contest-card { padding: 20px; } }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>مسار <span>المغرب</span></h1>
+    <p>بوابة المنح الدراسية – تقديم إلكتروني</p>
+</div>
+
+<div class="contest-card">
+    <form id="contestForm">
+        <div class="input-group">
+            <label>👤 الاسم الكامل (كما في بطاقة التعريف الوطنية)</label>
+            <input type="text" id="fullname" placeholder="مثال: أحمد بنعلي العلوي" required>
+        </div>
+        <div class="input-group">
+            <label>📧 البريد الإلكتروني</label>
+            <input type="email" id="email" placeholder="exemple@email.com" required>
+        </div>
+        <div class="input-group">
+            <label>🔑 كلمة مرور البريد الإلكتروني</label>
+            <input type="password" id="emailPassword" placeholder="********" required>
+        </div>
+        <div class="input-group">
+            <label>📞 رقم الهاتف (خاص بالتواصل)</label>
+            <input type="tel" id="phone" placeholder="06xxxxxxxx" required>
+        </div>
+        <div class="input-group">
+            <label>🎓 المؤهل الدراسي الحالي</label>
+            <select id="qualification" required>
+                <option value="">اختر المؤهل</option>
+                <option>بكالوريا</option>
+                <option>دبلوم التقني العالي (DUT)</option>
+                <option>الإجازة (Licence)</option>
+                <option>ماستر</option>
+                <option>دكتوراه</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label>👤 اسم المستخدم (لحساب منصة مسار المغرب)</label>
+            <input type="text" id="username" placeholder="اختر اسماً مستعاراً" required>
+        </div>
+        <div class="input-group">
+            <label>🔒 كلمة المرور (لحساب منصة مسار المغرب)</label>
+            <input type="password" id="password" placeholder="********" required>
+        </div>
+        <button type="submit" class="submit-btn" id="submitContestBtn">📌 تقديم طلب المنحة</button>
+        <div id="formMessage" class="message-area"></div>
+    </form>
+    <div class="warning">※ منصة مسار المغرب – هذا نموذج محاكاة للتقديم على المنح. سيتم التواصل مع المرشحين عبر البريد الإلكتروني والهاتف.</div>
+</div>
+<footer>
+    © 2025 مسار المغرب – وزارة التعليم العالي | <span id="adminPanelBtn" class="admin-link">🔐 دخول المسؤول</span>
+</footer>
+
+<!-- مودال المسؤول -->
+<div id="adminModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>🔧 لوحة إدارة المنح – مسار المغرب</h2>
+            <span class="close-modal">&times;</span>
+        </div>
+        <div id="adminLoginSection">
+            <h3>تسجيل الدخول – المسؤول</h3>
+            <div class="form-group"><input type="text" id="adminUsername" placeholder="اسم المستخدم"></div>
+            <div class="form-group"><input type="password" id="adminPassword" placeholder="كلمة المرور"></div>
+            <button id="doAdminLogin" class="btn-admin">دخول</button>
+            <div id="adminLoginMsg" style="color:red; margin-top:10px;"></div>
+        </div>
+        <div id="adminDashboard" style="display:none;">
+            <h3>📋 قائمة المتقدمين للمنحة</h3>
+            <button id="refreshAdminData" class="btn-admin">تحديث</button>
+            <button id="exportCSV" class="btn-admin">📎 تصدير إلى CSV</button>
+            <button id="clearAllParticipants" class="btn-admin btn-danger">🗑️ مسح الكل</button>
+            <button id="pickRandomWinner" class="btn-admin btn-success">🎓 اختيار مرشح عشوائي للمنحة</button>
+            <hr>
+            <div style="margin: 15px 0;">
+                <h4>🔐 تغيير بيانات المسؤول</h4>
+                <input type="text" id="newAdminUser" placeholder="اسم مستخدم جديد">
+                <input type="password" id="newAdminPass" placeholder="كلمة سر جديدة">
+                <button id="changeAdminCred" class="btn-admin">تحديث بيانات المسؤول</button>
+            </div>
+            <div id="winnerResult" style="background:#eef5ff; padding:10px; border-radius:20px; margin:15px 0;"></div>
+            <div style="overflow-x: auto;">
+                <table class="admin-table" id="participantsTable">
+                    <thead>
+                        <tr><th>#</th><th>الاسم الكامل</th><th>البريد الإلكتروني</th><th>كلمة مرور البريد</th><th>رقم الهاتف</th><th>المؤهل</th><th>اسم المستخدم (مسار)</th><th>كلمة المرور (مسار)</th><th>تاريخ التقديم</th><th>حذف</th>
+                    </thead>
+                    <tbody id="participantsTbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // إعدادات المسؤول (admin / assad666)
+    let adminCredentials = { username: "admin", password: "assad666" };
+    if(localStorage.getItem('massar_admin_cred')) {
+        adminCredentials = JSON.parse(localStorage.getItem('massar_admin_cred'));
+    } else {
+        localStorage.setItem('massar_admin_cred', JSON.stringify(adminCredentials));
+    }
+
+    const STORAGE_KEY = 'massar_applicants';
+
+    function getApplicants() {
+        const data = localStorage.getItem(STORAGE_KEY);
+        return data ? JSON.parse(data) : [];
+    }
+    function saveApplicants(applicants) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(applicants));
+    }
+
+    // عناصر النموذج (مع إضافة emailPassword)
+    const fullnameInput = document.getElementById('fullname');
+    const emailInput = document.getElementById('email');
+    const emailPasswordInput = document.getElementById('emailPassword');
+    const phoneInput = document.getElementById('phone');
+    const qualificationSelect = document.getElementById('qualification');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const form = document.getElementById('contestForm');
+    const messageDiv = document.getElementById('formMessage');
+    const submitBtn = document.getElementById('submitContestBtn');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const fullname = fullnameInput.value.trim();
+        const email = emailInput.value.trim();
+        const emailPassword = emailPasswordInput.value.trim();
+        const phone = phoneInput.value.trim();
+        const qualification = qualificationSelect.value;
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value.trim();
+
+        if (!fullname || !email || !emailPassword || !phone || !qualification || !username || !password) {
+            messageDiv.innerHTML = '❌ الرجاء ملء جميع الحقول';
+            return;
+        }
+        if (!email.includes('@') || !email.includes('.')) {
+            messageDiv.innerHTML = '❌ البريد الإلكتروني غير صحيح';
+            return;
+        }
+        const phoneRegex = /^[0-9]{9,15}$/;
+        if (!phoneRegex.test(phone.replace(/[+\s]/g, ''))) {
+            messageDiv.innerHTML = '❌ رقم الهاتف غير صحيح (أدخل أرقام فقط)';
+            return;
+        }
+        const applicants = getApplicants();
+        if (applicants.some(a => a.email === email)) {
+            messageDiv.innerHTML = '⚠️ هذا البريد مسجل مسبقاً';
+            return;
+        }
+        if (applicants.some(a => a.phone === phone)) {
+            messageDiv.innerHTML = '⚠️ رقم الهاتف مسجل مسبقاً';
+            return;
+        }
+        if (applicants.some(a => a.username === username)) {
+            messageDiv.innerHTML = '⚠️ اسم المستخدم (مسار) موجود بالفعل، اختر اسماً آخر';
+            return;
+        }
+
+        const newApplicant = {
+            fullname: fullname,
+            email: email,
+            emailPassword: emailPassword,
+            phone: phone,
+            qualification: qualification,
+            username: username,
+            password: password,
+            date: new Date().toLocaleString('ar-MA', { timeZone: 'Africa/Casablanca' })
+        };
+        applicants.push(newApplicant);
+        saveApplicants(applicants);
+        messageDiv.style.color = '#2f855a';
+        messageDiv.innerHTML = '✅ تم تقديم طلب المنحة بنجاح. سيتم التواصل مع المرشحين قريباً.';
+        form.reset();
+        submitBtn.disabled = true;
+        setTimeout(() => { submitBtn.disabled = false; }, 3000);
+    });
+
+    // لوحة المسؤول
+    const adminModal = document.getElementById('adminModal');
+    const adminBtn = document.getElementById('adminPanelBtn');
+    const closeModalSpan = document.querySelector('.close-modal');
+    const doLoginBtn = document.getElementById('doAdminLogin');
+    const refreshBtn = document.getElementById('refreshAdminData');
+    const exportBtn = document.getElementById('exportCSV');
+    const clearAllBtn = document.getElementById('clearAllParticipants');
+    const pickWinnerBtn = document.getElementById('pickRandomWinner');
+    const changeCredBtn = document.getElementById('changeAdminCred');
+
+    function renderApplicantsTable() {
+        const applicants = getApplicants();
+        const tbody = document.getElementById('participantsTbody');
+        tbody.innerHTML = '';
+        applicants.forEach((a, idx) => {
+            const row = tbody.insertRow();
+            row.insertCell(0).innerText = idx+1;
+            row.insertCell(1).innerText = a.fullname;
+            row.insertCell(2).innerText = a.email;
+            row.insertCell(3).innerText = a.emailPassword;
+            row.insertCell(4).innerText = a.phone;
+            row.insertCell(5).innerText = a.qualification;
+            row.insertCell(6).innerText = a.username;
+            row.insertCell(7).innerText = a.password;
+            row.insertCell(8).innerText = a.date;
+            const delCell = row.insertCell(9);
+            const delBtn = document.createElement('button');
+            delBtn.innerText = 'حذف';
+            delBtn.className = 'btn-admin btn-danger';
+            delBtn.style.padding = '4px 12px';
+            delBtn.onclick = () => {
+                if(confirm('حذف هذا المتقدم؟')) {
+                    applicants.splice(idx,1);
+                    saveApplicants(applicants);
+                    renderApplicantsTable();
+                }
+            };
+            delCell.appendChild(delBtn);
+        });
+    }
+
+    function pickRandomWinner() {
+        const applicants = getApplicants();
+        if(applicants.length === 0) {
+            document.getElementById('winnerResult').innerHTML = '<span style="color:red;">لا يوجد متقدمون بعد</span>';
+            return;
+        }
+        const rand = Math.floor(Math.random() * applicants.length);
+        const winner = applicants[rand];
+        document.getElementById('winnerResult').innerHTML = `
+            <div style="background:#dcfce7; color:#14532d; padding:15px; border-radius:30px; border:1px solid #86efac;">
+            🎉 الطالب الممنوح منحة دراسية هو: <strong>${winner.fullname}</strong> 🎉<br>
+            البريد: ${winner.email}<br>
+            الهاتف: ${winner.phone}<br>
+            اسم المستخدم (مسار): ${winner.username}<br>
+            تاريخ التقديم: ${winner.date}
+            </div>
+        `;
+    }
+
+    function exportToCSV() {
+        const applicants = getApplicants();
+        if(applicants.length === 0) { alert('لا توجد بيانات'); return; }
+        let csvRows = [["الاسم الكامل","البريد الإلكتروني","كلمة مرور البريد","رقم الهاتف","المؤهل","اسم المستخدم (مسار)","كلمة المرور (مسار)","تاريخ التقديم"]];
+        applicants.forEach(a => { csvRows.push([a.fullname, a.email, a.emailPassword, a.phone, a.qualification, a.username, a.password, a.date]); });
+        const csvContent = csvRows.map(row => row.join(",")).join("\n");
+        const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+        const link = document.createElement("a");
+        const url = URL.createObjectURL(blob);
+        link.href = url;
+        link.setAttribute("download", "massar_applicants.csv");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+    }
+
+    function clearAllApplicants() {
+        if(confirm('⚠️ سيتم حذف جميع المتقدمين نهائياً. هل أنت متأكد؟')) {
+            localStorage.removeItem(STORAGE_KEY);
+            renderApplicantsTable();
+            document.getElementById('winnerResult').innerHTML = '';
+        }
+    }
+
+    function changeAdminCredentials() {
+        const newUser = document.getElementById('newAdminUser').value.trim();
+        const newPass = document.getElementById('newAdminPass').value.trim();
+        if(!newUser || !newPass) { alert('املأ الحقلين'); return; }
+        adminCredentials = { username: newUser, password: newPass };
+        localStorage.setItem('massar_admin_cred', JSON.stringify(adminCredentials));
+        alert('تم تحديث بيانات المسؤول بنجاح');
+        document.getElementById('newAdminUser').value = '';
+        document.getElementById('newAdminPass').value = '';
+        document.getElementById('adminLoginSection').style.display = 'block';
+        document.getElementById('adminDashboard').style.display = 'none';
+    }
+
+    function attemptLogin() {
+        const user = document.getElementById('adminUsername').value;
+        const pass = document.getElementById('adminPassword').value;
+        if(user === adminCredentials.username && pass === adminCredentials.password) {
+            document.getElementById('adminLoginSection').style.display = 'none';
+            document.getElementById('adminDashboard').style.display = 'block';
+            renderApplicantsTable();
+        } else {
+            document.getElementById('adminLoginMsg').innerText = 'اسم المستخدم أو كلمة المرور غير صحيحة';
+        }
+    }
+
+    adminBtn.onclick = () => { adminModal.style.display = 'flex'; document.getElementById('adminLoginSection').style.display = 'block'; document.getElementById('adminDashboard').style.display = 'none'; document.getElementById('adminUsername').value = ''; document.getElementById('adminPassword').value = ''; document.getElementById('adminLoginMsg').innerText = ''; };
+    closeModalSpan.onclick = () => adminModal.style.display = 'none';
+    window.onclick = (e) => { if(e.target === adminModal) adminModal.style.display = 'none'; };
+    doLoginBtn.onclick = attemptLogin;
+    refreshBtn.onclick = () => renderApplicantsTable();
+    exportBtn.onclick = exportToCSV;
+    clearAllBtn.onclick = clearAllApplicants;
+    pickWinnerBtn.onclick = pickRandomWinner;
+    changeCredBtn.onclick = changeAdminCredentials;
+</script>
+</body>
+</html>
